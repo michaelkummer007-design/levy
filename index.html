@@ -1,0 +1,210 @@
+Lebli2
+ · HTML
+
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LEVELY ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#FFE3F0;--bg2:#E6DBFF;--ink:#3B1F5C;--rose:#FF7FAE;--lilas:#9B7BEA;--beurre:#FFD76A;--menthe:#9DE6C6;--card:#ffffffcc;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2A1745;--bg2:#1C1033;--ink:#FDEBFA;--card:#ffffff1a}}
+:root[data-theme="dark"]{--bg1:#2A1745;--bg2:#1C1033;--ink:#FDEBFA;--card:#ffffff1a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2));background-attachment:fixed;overflow-x:hidden}
+.float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float span{position:absolute;bottom:-40px;font-size:24px;opacity:.7;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+main{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:28px 20px 60px}
+.hero{text-align:center;padding:48px 0 24px}
+.hero p.hi{font-family:'Fredoka',sans-serif;font-size:1.3rem;margin:0 0 4px}
+h1{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(4rem,19vw,9rem);margin:0;line-height:1;display:flex;justify-content:center;gap:.02em}
+h1 span{display:inline-block;cursor:pointer;animation:drop .9s cubic-bezier(.3,1.6,.5,1) both;transition:transform .2s}
+h1 span{text-shadow:0 3px 0 #0002}
+@keyframes drop{from{transform:translateY(-120vh) rotate(-30deg)}}
+h1 span.jump{animation:jump .6s ease}
+@keyframes jump{40%{transform:translateY(-40px) rotate(12deg) scale(1.2)}}
+.sub{font-size:1.15rem;max-width:34ch;margin:16px auto 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:28px 0 8px}
+button{font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.1rem;border:0;border-radius:999px;padding:14px 26px;cursor:pointer;color:#3B1F5C;
+  box-shadow:0 5px 0 #0003;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-3px) rotate(-2deg)}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #0003}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.b1{background:var(--rose)}.b2{background:var(--beurre)}.b3{background:var(--menthe)}.b4{background:#C9B6FF}
+.card{background:var(--card);backdrop-filter:blur(8px);border-radius:28px;padding:26px;margin-top:28px;text-align:center;box-shadow:0 8px 30px #6b3fa022}
+.card h2{font-family:'Fredoka',sans-serif;margin:0 0 10px;font-size:1.6rem}
+#msg{font-family:'Fredoka',sans-serif;font-size:1.5rem;min-height:3.2em;display:flex;align-items:center;justify-content:center}
+#msg.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+#arena{position:relative;height:260px;border-radius:22px;background:#ffffff33;border:3px dashed var(--lilas);overflow:hidden;touch-action:manipulation}
+.star{position:absolute;font-size:38px;cursor:pointer;user-select:none;animation:twinkle 1s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.25) rotate(15deg)}}
+.score{font-family:'Fredoka',sans-serif;font-size:1.2rem;margin:10px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{width:56px;height:56px;border-radius:50%;padding:0;border:4px solid #fff}
+footer{text-align:center;margin-top:36px;font-family:'Fredoka',sans-serif}
+.conf{position:fixed;width:10px;height:14px;z-index:5;pointer-events:none;animation:fall 1.8s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--x),100vh) rotate(720deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+ 
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.top button{font-size:1rem;padding:10px 18px}
+#sorry{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;overflow:auto;
+  background:radial-gradient(circle at 50% 20%,#ffd1e6,#d9c8ff 70%)}
+#sorry.on{display:flex;animation:fade .6s}
+@keyframes fade{from{opacity:0}}
+.letter{max-width:520px;width:100%;background:#fffdf8;color:#3B1F5C;border-radius:30px;padding:30px 26px;text-align:center;box-shadow:0 20px 60px #7a3fa055}
+.heart{font-size:78px;display:inline-block;animation:beat 1.2s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+.letter h2{font-family:'Fredoka',sans-serif;font-size:2.2rem;margin:6px 0 14px}
+.letter p{font-size:1.15rem;margin:10px 0;opacity:0;transform:translateY(14px)}
+.on .letter p{animation:in .8s forwards}
+.on .letter p:nth-of-type(1){animation-delay:.6s}.on .letter p:nth-of-type(2){animation-delay:1.6s}.on .letter p:nth-of-type(3){animation-delay:2.6s}
+@keyframes in{to{opacity:1;transform:none}}
+.q{font-family:'Fredoka',sans-serif;font-size:1.5rem;margin-top:18px}
+.row{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:12px;min-height:70px}
+#yes{transition:transform .3s}
+</style>
+</head>
+<body>
+<div class="float" id="float" aria-hidden="true"></div>
+<main>
+  <div class="top">
+    <button class="b1" id="bTopP" data-i="bP"></button>
+    <button class="b2" id="bLang">🌐 English</button>
+  </div>
+  <section class="hero">
+    <p class="hi" data-i="hi"></p>
+    <h1 id="name"></h1>
+    <p class="sub" data-i="sub"></p>
+    <div class="btns">
+      <button class="b1" id="bSurprise" data-i="bS"></button>
+      <button class="b2" id="bVoeu" data-i="bV"></button>
+      <button class="b3" id="bGame" data-i="bG"></button>
+      <button class="b4" id="bP" data-i="bP"></button>
+    </div>
+  </section>
+  <section class="card" aria-live="polite">
+    <h2 data-i="cT"></h2>
+    <div id="msg"></div>
+    <button class="b4" id="bNext" style="margin-top:14px" data-i="bN"></button>
+  </section>
+  <section class="card" id="gameCard">
+    <h2 data-i="gT"></h2>
+    <div id="arena"></div>
+    <p class="score"><span data-i="sL"></span> <span id="score">0</span></p>
+  </section>
+  <section class="card">
+    <h2 data-i="colT"></h2>
+    <div class="chips" id="chips"></div>
+  </section>
+  <footer data-i="foot"></footer>
+</main>
+ 
+<div id="sorry" role="dialog" aria-modal="true">
+  <div class="letter">
+    <div class="heart">💗</div>
+    <h2 id="pT"></h2>
+    <p data-i="p1"></p><p data-i="p2"></p><p data-i="p3"></p>
+    <div class="q" data-i="q"></div>
+    <div class="row"><button class="b1" id="yes" data-i="yes"></button><button class="b3" id="maybe" data-i="maybe"></button></div>
+    <button class="b4" id="close" style="margin-top:14px" data-i="close"></button>
+  </div>
+</div>
+ 
+<script>
+const $=s=>document.querySelector(s);
+const T={
+fr:{name:'LEVELY',bP:'Pardon 💗',hi:'Bienvenue dans le monde de',sub:'Un petit coin magique, rien que pour toi. Clique partout, tout est une surprise !',
+bS:'Ma surprise ✨',bV:'Fais un vœu 🌟',bG:'Attrape les étoiles ⭐',cT:'Un mot gentil pour toi 💌',m0:'Appuie sur « Ma surprise » !',bN:'Encore un !',
+gT:'Le jeu des étoiles',sL:'Étoiles attrapées :',colT:'Choisis ta couleur préférée 🎨',foot:'Fait avec beaucoup d’amour pour Levely 💖',
+voeu:'Ton vœu s’envole vers les étoiles… 🌠',bravo:n=>'Bravo, '+n+' étoiles ! 🎉',joli:c=>'Joli choix : '+c+' ! 💕',cols:['Rose','Lilas','Soleil','Menthe','Ciel'],
+pT:'Pardon, Levely',p1:'Je suis vraiment désolé de t’avoir fait de la peine.',p2:'Tu comptes énormément pour moi, et je veux que tu sois heureuse.',p3:'Je te demande pardon, du fond du cœur. 💖',
+q:'Tu me pardonnes ?',yes:'Oui 💖',maybe:'Je réfléchis…',thanks:'Merci, tu es la meilleure ! 🥹💖',close:'Retour au site',lang:'🌐 English',
+c:['Tu es géniale ! 🌈','Ton sourire illumine tout ! ☀️','Tu es courageuse et super maligne ! 🦁','Tu rends le monde plus joyeux ! 🎈','Tu es unique et merveilleuse ! 🦄','Tu es une vraie petite étoile ! ⭐','Ton rire est le plus beau son du monde ! 🎶','Tu peux tout faire ! 🚀']},
+en:{name:'LEVELY',bP:'Sorry 💗',hi:'Welcome to the world of',sub:'A little magical corner, just for you. Click everywhere, everything is a surprise!',
+bS:'My surprise ✨',bV:'Make a wish 🌟',bG:'Catch the stars ⭐',cT:'A kind word for you 💌',m0:'Press “My surprise”!',bN:'Another one!',
+gT:'The star game',sL:'Stars caught:',colT:'Pick your favorite color 🎨',foot:'Made with lots of love for Levely 💖',
+voeu:'Your wish is flying up to the stars… 🌠',bravo:n=>'Well done, '+n+' stars! 🎉',joli:c=>'Lovely choice: '+c+'! 💕',cols:['Pink','Lilac','Sunshine','Mint','Sky'],
+pT:'I’m sorry, Levely',p1:'I’m truly sorry that I hurt you.',p2:'You mean so much to me, and I want you to be happy.',p3:'I’m asking for your forgiveness, from the bottom of my heart. 💖',
+q:'Do you forgive me?',yes:'Yes 💖',maybe:'I’m thinking…',thanks:'Thank you, you’re the best! 🥹💖',close:'Back to the site',lang:'🌐 Français',
+c:['You are amazing! 🌈','Your smile lights up everything! ☀️','You are brave and super smart! 🦁','You make the world a happier place! 🎈','You are unique and wonderful! 🦄','You are a real little star! ⭐','Your laugh is the best sound in the world! 🎶','You can do anything! 🚀']}
+};
+let L='fr',ci=-1;
+const lc=['var(--rose)','var(--lilas)','var(--beurre)','var(--menthe)','var(--rose)','var(--lilas)'];
+function renderName(anim){
+  const h=$('#name');h.innerHTML='';h.setAttribute('aria-label',T[L].name);
+  [...T[L].name].forEach((ch,i)=>{const s=document.createElement('span');s.textContent=ch;s.style.color=lc[i];
+    s.style.animation=anim?'drop .9s cubic-bezier(.3,1.6,.5,1) both':'none';s.style.animationDelay=(.1+i*.15)+'s';h.appendChild(s)});
+}
+function apply(anim){
+  document.documentElement.lang=L;document.title=T[L].name+' ✨';
+  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=T[L][e.dataset.i]);
+  $('#pT').textContent=T[L].pT;$('#bLang').textContent=T[L].lang;$('#msg').textContent=T[L].m0;
+  $('#arena').setAttribute('aria-label',T[L].gT);
+  document.querySelectorAll('.chip').forEach((b,i)=>{b.title=b.ariaLabel=T[L].cols[i]});
+  renderName(anim);
+}
+function setMsg(t){const m=$('#msg');m.textContent=t;m.classList.remove('pop');void m.offsetWidth;m.classList.add('pop')}
+function nextMsg(){let n;do{n=Math.floor(Math.random()*8)}while(n===ci);ci=n;setMsg(T[L].c[n])}
+function confetti(n=60,x=innerWidth/2,y=innerHeight/3){
+  const cols=['#FF7FAE','#9B7BEA','#FFD76A','#9DE6C6','#fff'];
+  for(let i=0;i<n;i++){const c=document.createElement('i');c.className='conf';
+    c.style.left=x+'px';c.style.top=y+'px';c.style.background=cols[i%5];
+    c.style.setProperty('--x',(Math.random()*500-250)+'px');c.style.borderRadius=Math.random()>.5?'50%':'2px';
+    c.style.animationDuration=(1.2+Math.random()*1.2)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2600)}
+}
+$('#bSurprise').onclick=()=>{nextMsg();confetti(70);$('#msg').scrollIntoView({behavior:'smooth',block:'center'})};
+$('#bNext').onclick=()=>{nextMsg();confetti(30,innerWidth/2,innerHeight/2)};
+$('#bVoeu').onclick=()=>{setMsg(T[L].voeu);confetti(120)};
+$('#bLang').onclick=()=>{L=L==='fr'?'en':'fr';apply(true)};
+$('#name').onclick=e=>{const s=e.target.closest('span');if(!s)return;s.style.animation='none';void s.offsetWidth;s.style.animation='jump .6s ease';
+  const r=s.getBoundingClientRect();confetti(15,r.x,r.y)};
+ 
+// sorry page
+let sc=1,mc=1;
+function openSorry(){sc=1;mc=1;$('#yes').style.transform='';$('#maybe').style.transform='';$('#maybe').style.display='';
+  $('#sorry').classList.remove('on');void $('#sorry').offsetWidth;$('#sorry').classList.add('on');
+  document.querySelectorAll('.q').forEach(q=>q.textContent=T[L].q);$('#yes').style.display=''}
+$('#bP').onclick=$('#bTopP').onclick=openSorry;
+$('#close').onclick=()=>$('#sorry').classList.remove('on');
+$('#maybe').onclick=()=>{mc-=.2;sc+=.25;$('#maybe').style.transform='scale('+mc+')';$('#yes').style.transform='scale('+sc+')';if(mc<.3)$('#maybe').style.display='none'};
+$('#yes').onclick=()=>{confetti(160,innerWidth/2,innerHeight/2);document.querySelector('.q').textContent=T[L].thanks;$('#maybe').style.display='none'};
+ 
+// floaters
+const fl=$('#float');['💖','⭐','🌸','🦋','✨','🎈'].forEach(e=>{for(let k=0;k<3;k++){
+  const s=document.createElement('span');s.textContent=e;s.style.left=Math.random()*100+'%';
+  s.style.animationDuration=(10+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*20)+'s';
+  s.style.fontSize=(18+Math.random()*22)+'px';fl.appendChild(s)}});
+ 
+// game
+let score=0,timer=null;const arena=$('#arena');
+function spawn(){const s=document.createElement('span');s.className='star';s.textContent='⭐';
+  s.style.left=Math.random()*(arena.clientWidth-50)+'px';s.style.top=Math.random()*(arena.clientHeight-50)+'px';
+  s.onclick=()=>{score++;$('#score').textContent=score;const r=s.getBoundingClientRect();confetti(12,r.x,r.y);s.remove();
+    if(score%5===0)setMsg(T[L].bravo(score))};
+  arena.appendChild(s);setTimeout(()=>s.remove(),2200)}
+$('#bGame').onclick=()=>{$('#gameCard').scrollIntoView({behavior:'smooth',block:'center'});if(timer)return;timer=setInterval(spawn,700);spawn()};
+ 
+// colors
+['#FF7FAE','#9B7BEA','#FFD76A','#9DE6C6','#7FC8FF'].forEach((c,i)=>{
+  const b=document.createElement('button');b.className='chip';b.style.background=c;
+  b.onclick=()=>{document.body.style.background='linear-gradient(160deg,'+c+'55,#ffffff)';document.body.style.backgroundAttachment='fixed';
+    setMsg(T[L].joli(T[L].cols[i]));confetti(25,innerWidth/2,innerHeight/2)};
+  $('#chips').appendChild(b)});
+apply(true);
+</script>
+</body>
+</html>
+ 
